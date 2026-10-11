@@ -10,12 +10,12 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'Bhavesh Chainani | Solutions Architect · Enterprise AI',
+  title: 'Bhavesh Chainani | AI Solutions Architect',
   description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients across consulting, healthcare, and financial services. Open to Solutions Architect, Solutions Engineer, Forward Deployed Engineer, and GTM Engineer roles.',
   keywords: 'Solutions Architect, Solutions Engineer, Forward Deployed Engineer, GTM Engineer, Pre-Sales Engineer, Enterprise AI, Technical Discovery, Azure, AWS, GenAI, RAG',
   authors: [{ name: 'Bhavesh Chainani' }],
   openGraph: {
-    title: 'Bhavesh Chainani | Solutions Architect · Enterprise AI',
+    title: 'Bhavesh Chainani | AI Solutions Architect',
     description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients.',
     url: 'https://bhaveshc.com',
     siteName: 'Bhavesh Chainani Portfolio',
