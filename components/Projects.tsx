@@ -13,10 +13,10 @@ const Projects = () => {
   const projects = [
     {
       image: "/assets/realtime-conversation.png",
-      title: "RealTimeRAG Assist",
-      description: "A live call-assistant system that transcribes conversations as they happen and surfaces AI-generated suggestions to the operator in real time — FastAPI backend, Next.js frontend, AssemblyAI for streaming speech-to-text, and OpenAI for the suggestion engine.",
+      title: "Real-Time Conversation Intelligence",
+      description: "A live call assistant that transcribes conversations as they happen, identifies who is speaking, recognizes the caller from their phone number or email, and surfaces AI suggestions grounded in that caller's prior cases — FastAPI backend, Next.js frontend, AssemblyAI streaming speech-to-text, GPU speaker diarization with NVIDIA Nemotron 3, and a two-agent pipeline over a Postgres customer database.",
       githubUrl: "https://github.com/bhavesh-chainani/realtime-conversation-intelligence",
-      technologies: ["FastAPI", "Next.js", "AssemblyAI", "OpenAI", "WebSocket"]
+      technologies: ["FastAPI", "Next.js", "AssemblyAI", "Nemotron Diarization", "PostgreSQL"]
     },
     {
       image: "/assets/data-streaming-architecture.png",
