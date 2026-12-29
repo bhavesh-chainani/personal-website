@@ -1,46 +1,33 @@
-import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/dm-sans'
 import './globals.css'
-import ThemeProvider from '@/components/ThemeProvider'
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
-})
+const title = 'Bhavesh Chainani | AI Forward Deployed Engineer'
+const description =
+  'Singapore-based engineer building AI systems with enterprise teams at PwC’s AI Hub. Explore my work in real-time conversation intelligence, recommendations and generative design.'
 
 export const metadata: Metadata = {
-  title: 'Bhavesh Chainani | AI Solutions Architect',
-  description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients across consulting, healthcare, and financial services. Open to Solutions Architect, Solutions Engineer, Forward Deployed Engineer, and GTM Engineer roles.',
-  keywords: 'Solutions Architect, Solutions Engineer, Forward Deployed Engineer, GTM Engineer, Pre-Sales Engineer, Enterprise AI, Technical Discovery, Azure, AWS, GenAI, RAG',
+  metadataBase: new URL('https://bhaveshc.com'),
+  title,
+  description,
   authors: [{ name: 'Bhavesh Chainani' }],
-  openGraph: {
-    title: 'Bhavesh Chainani | AI Solutions Architect',
-    description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients.',
-    url: 'https://bhaveshc.com',
-    siteName: 'Bhavesh Chainani Portfolio',
-    type: 'website',
-  },
+  openGraph: { title, description, type: 'website', url: '/', siteName: 'Bhavesh Chainani' },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#080810', colorScheme: 'dark' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <link rel="icon" href="/assets/bhav-logo.png" type="image/png" />
-        <script dangerouslySetInnerHTML={{
-          __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
-        }} />
+        <noscript>
+          <style>{`
+        .art-controls,.menu-toggle,.controls,.swatches,.email button {display:none!important}
+        @media (max-width:700px) { .sculpture { display:none } .hero-copy { padding-bottom:80px } }
+      `}</style>
+        </noscript>
       </head>
-      <body className={`${poppins.variable} font-sans antialiased`}>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }
