@@ -1,9 +1,8 @@
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
-import About from '@/components/About'
-import Experience from '@/components/Experience'
 import Projects from '@/components/Projects'
-import Proficiencies from '@/components/Proficiencies'
+import Experience from '@/components/Experience'
+import About from '@/components/About'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
 import Interactions from '@/components/Interactions'
@@ -17,10 +16,9 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <About />
-        <Experience />
         <Projects />
-        <Proficiencies />
+        <Experience />
+        <About />
         <Contact />
       </main>
       <Footer />

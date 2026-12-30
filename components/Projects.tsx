@@ -1,99 +1,145 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
 import CallReplay from './CallReplay'
+import PilotBrief from './PilotBrief'
 import WatchStudio from './WatchStudio'
 import { profile } from '@/lib/content'
 
-const cases = [
-  {
-    id: 'call-assistant',
-    name: 'Conversation intelligence',
-    question: 'When should an AI assistant stay quiet?',
-    description:
-      'I built a call assistant that listens for context, finds prior cases and suggests what staff could ask next. Step through a fictional call to see why a name alone isn’t enough.',
-    slug: 'realtime-conversation-intelligence',
-    stack: ['FastAPI', 'Next.js', 'AssemblyAI', 'Nemotron', 'PostgreSQL'],
-    decisions: [
-      [
-        'Listen in parallel',
-        'A WebSocket relay sends the audio to AssemblyAI for words and Nemotron for speaker labels. The backend combines them into staff and caller turns.',
-      ],
-      [
-        'Check the evidence',
-        'A phone number or email can locate a record. A name alone prompts a follow-up. Matching a record and authenticating a person are separate decisions.',
-      ],
-      [
-        'Keep staff in control',
-        'The assistant uses the conversation and case history to suggest a next step. At the end of the call, staff review the draft before it goes into the case system.',
-      ],
+const voice = {
+  name: 'Voice Intelligence Assistant',
+  slug: 'realtime-conversation-intelligence',
+  stack: ['FastAPI', 'Next.js', 'AssemblyAI', 'Nemotron', 'PostgreSQL'],
+  decisions: [
+    [
+      'Align speech with speaker changes',
+      'I built a WebSocket relay that sends the same audio to AssemblyAI and Nemotron. Aligning word timestamps with speaker changes separates the agent’s questions from the caller’s answers.',
+      'Audio relay',
+      'backend/stt_relay.py',
     ],
-  },
-  {
-    id: 'meridian',
-    name: 'Meridian Watch Studio',
-    question: 'A dial you can design in words.',
-    description:
-      'I built a watch configurator that combines generated artwork with editable parts. Try three dial finishes in this miniature preview.',
-    slug: 'watch-assembler',
-    stack: ['TypeScript', 'Canvas', 'Next.js', 'OpenAI'],
-    decisions: [
-      [
-        'Separate the layers',
-        'The studio fits a generated dial under independent hands and a calendar. You can change a strap, colour or movement without regenerating the whole watch.',
-      ],
-      [
-        'Respect the mechanism',
-        'Movement choices constrain the calendar. An NH35 can show a date, an NH36 adds the day and an NH38 keeps the dial clear.',
-      ],
-      [
-        'Plan for failure',
-        'Local finishes work without a model connection. If generation fails, the existing build stays intact. A visual preview still needs a physical fit check.',
-      ],
+    [
+      'Handle a changing match',
+      'I run contact extraction and suggestion generation in parallel. If a corrected email points to another record, the backend regenerates the suggestion using that caller’s history and the service guide.',
+      'Suggestion logic',
+      'backend/orchestrator.py',
     ],
-  },
-]
+    [
+      'Deploy the voice backend',
+      'I automated deployment to an AWS GPU instance. The script waits for the speaker model to load before reporting success. An idle timer shuts the instance down between demos.',
+      'Deployment script',
+      'scripts/gpu.sh',
+    ],
+  ],
+}
+
+const watch = {
+  name: 'Meridian Watch Assembler',
+  slug: 'watch-assembler',
+  stack: ['TypeScript', 'Canvas', 'Next.js', 'OpenAI'],
+  decisions: [
+    [
+      'Keep each part editable',
+      'I map requests to changes in a structured design. The full studio generates dial artwork separately so a strap change leaves the artwork intact. This preview uses a preset request.',
+      'Prompt handling',
+      'lib/prompt.ts',
+    ],
+    [
+      'Link movement and calendar',
+      'I made the movement the source of truth for the calendar. In the full studio, asking for a weekday selects the NH36. Switching to an NH38 removes the calendar window.',
+      'Movement rules',
+      'lib/design.ts',
+    ],
+    [
+      'Align supplier photos',
+      'I estimate the dial rim and hand shaft from a supplier photo, correct for tilt and flag uncertain fits for review. Users can pin the listing to a parts list and check physical dimensions before buying.',
+      'Dial fitting',
+      'lib/dial-fit.ts',
+    ],
+  ],
+}
+
+function BuildNotes({ project }: { project: typeof voice }) {
+  return (
+    <div className="build-notes">
+      <details>
+        <summary>
+          How I built it <Plus aria-hidden="true" size={21} />
+        </summary>
+        <div className="decisions">
+          {project.decisions.map(([title, body, label, file]) => (
+            <div key={title}>
+              <h4>{title}</h4>
+              <p>{body}</p>
+              <a
+                className="quiet-link"
+                href={profile.github + '/' + project.slug + '/blob/main/' + file}
+              >
+                {label} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <ul className="stack">
+          {project.stack.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+        </ul>
+      </details>
+      <a
+        className="quiet-link"
+        href={profile.github + '/' + project.slug}
+        aria-label={project.name + ' on GitHub'}
+      >
+        View on GitHub <ArrowUpRight size={17} />
+      </a>
+    </div>
+  )
+}
 
 export default function Projects() {
   return (
-    <section className="work chapter" id="work">
+    <section className="work chapter" id="work" aria-label="Independent projects">
       <div className="wrap">
-        <p className="eyebrow">Independent projects</p>
-        <h2 data-enter>Made to try.</h2>
-        {cases.map((item, i) => (
-          <article id={item.id} className="project" key={item.id}>
-            <div className="project-copy" data-enter>
-              <p className="project-name">{item.name}</p>
-              <h3>{item.question}</h3>
-              <p>{item.description}</p>
-              <ul className="stack">
-                {item.stack.map((tool) => (
-                  <li key={tool}>{tool}</li>
-                ))}
-              </ul>
-              <a
-                className="quiet-link"
-                href={profile.github + '/' + item.slug}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View on GitHub <ArrowUpRight size={17} />
-              </a>
+        <nav className="project-index" aria-label="Interactive projects">
+          <a href="#call-assistant">
+            01 <span>Call assistant</span>
+          </a>
+          <a href="#meridian">
+            02 <span>Watch assembler</span>
+          </a>
+        </nav>
+        <article className="project">
+          <div className="project-copy" data-enter>
+            <p className="eyebrow">01 / Real-time guidance</p>
+            <h2>{voice.name}</h2>
+            <h3>What would you ask Sarah next?</h3>
+            <p>
+              I built a real-time AI assistant that uses a caller’s case history to suggest what to
+              ask next. It drafts the follow-up for staff to review.
+            </p>
+            <p>
+              The challenge was keeping up with the conversation. I stream guidance after each turn
+              and replace stale suggestions when new details change the case match.
+            </p>
+          </div>
+          <CallReplay />
+        </article>
+        <BuildNotes project={voice} />
+        <PilotBrief />
+        <article id="meridian" className="watch-project">
+          <div className="project-copy" data-enter>
+            <div>
+              <p className="eyebrow">02 / Interactive design</p>
+              <h2>{watch.name}</h2>
             </div>
-            {i === 0 ? <CallReplay /> : <WatchStudio />}
-            <details>
-              <summary>
-                How I built it <Plus size={21} />
-              </summary>
-              <div className="decisions">
-                {item.decisions.map(([title, body]) => (
-                  <div key={title}>
-                    <h4>{title}</h4>
-                    <p>{body}</p>
-                  </div>
-                ))}
-              </div>
-            </details>
-          </article>
-        ))}
+            <p>
+              I built a watch assembler that turns a plain-language request into edits to six
+              components. AI interprets the request. My rules enforce calendar compatibility, and a
+              Canvas renderer draws the watch in real time.
+            </p>
+          </div>
+          <WatchStudio />
+          <BuildNotes project={watch} />
+        </article>
       </div>
     </section>
   )

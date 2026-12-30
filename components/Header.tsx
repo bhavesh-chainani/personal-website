@@ -4,30 +4,42 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { profile } from '@/lib/content'
 
-const links = ['About', 'Experience', 'Work', 'Expertise']
+const links = [
+  ['Projects', '#work'],
+  ['Experience', '#experience'],
+  ['Pilot brief', '#pilot-brief'],
+  ['About', '#about'],
+  ['LinkedIn', profile.linkedin],
+  ['Contact', '#contact'],
+]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
   useEffect(() => {
     if (!open) return
+    const closeOutside = (event: PointerEvent | FocusEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
+    }
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
         toggle.current?.focus()
       }
     }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
     document.addEventListener('keydown', escape)
-    return () => document.removeEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
+      document.removeEventListener('keydown', escape)
+    }
   }, [open])
 
   return (
-    <header
-      className="site-head"
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
-      }}
-    >
+    <header className="site-head" ref={header}>
       <div className="wrap topbar">
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
           <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
@@ -54,9 +66,15 @@ export default function Header() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="sections" className={open ? 'expanded' : ''} aria-label="Main">
-          {links.map((label) => (
-            <a key={label} href={'#' + label.toLowerCase()} onClick={() => setOpen(false)}>
+          {links.map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              className={href === '#contact' ? 'menu-contact' : undefined}
+              onClick={() => setOpen(false)}
+            >
               {label}
+              {href === profile.linkedin && <ArrowUpRight aria-hidden="true" size={15} />}
             </a>
           ))}
         </nav>

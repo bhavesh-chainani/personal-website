@@ -11,13 +11,8 @@ export default function About() {
         <p className="eyebrow">About me</p>
         <h2>I’m Bhavesh.</h2>
         <p className="intro">
-          My work starts with a conversation. I sit down with the people doing the job, find out where
-          they get stuck and build the software with them.
-        </p>
-        <p>
-          I’ve spent five years working across banking, healthcare and consulting. At PwC, I take
-          enterprise AI projects from the first workshop through architecture, implementation and
-          adoption.
+          I like working on both sides of a technical decision. I can walk a customer through the
+          trade-offs, then sit down with their engineers and build the system we agreed on.
         </p>
         <div className="schools">
           {education.map((item) => (

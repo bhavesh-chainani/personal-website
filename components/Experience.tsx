@@ -1,24 +1,30 @@
-import { companies } from '@/lib/content'
+import { MapPin } from 'lucide-react'
+import { experience, profile } from '@/lib/content'
 
 export default function Experience() {
   return (
-    <section id="experience" className="wrap chapter experience">
-      <p className="eyebrow">Experience</p>
-      <h2 data-enter>AI in the field.</h2>
-      <div className="employers">
-        {companies.map((company) => (
-          <article data-enter key={company.name}>
-            <span className="period">{company.years}</span>
-            <h3>{company.name}</h3>
-            <p>{company.scope}</p>
-            <div className="positions">
-              {company.roles.map((role) => (
-                <div key={role.title}>
-                  <strong>{role.title}</strong>
-                  <span>{role.period}</span>
-                </div>
+    <section id="experience" className="experience" aria-labelledby="experience-title">
+      <div className="wrap">
+        <div className="experience-heading" data-enter>
+          <h2 id="experience-title">
+            Experience<span>.</span>
+          </h2>
+          <span>
+            <MapPin size={16} aria-hidden="true" /> {profile.location}
+          </span>
+        </div>
+        {experience.map(({ company, roles, scope }) => (
+          <article key={company} data-enter>
+            <h3>{company}</h3>
+            <ol className="positions">
+              {roles.map(({ title, period }) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <span>{period}</span>
+                </li>
               ))}
-            </div>
+            </ol>
+            <p>{scope}</p>
           </article>
         ))}
       </div>

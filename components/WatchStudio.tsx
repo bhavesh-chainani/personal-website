@@ -1,145 +1,346 @@
 'use client'
 
-import { useState, type CSSProperties } from 'react'
-import { Check } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowRight, Columns, Pause, Play, Undo2, ZoomIn, ZoomOut, Check } from 'lucide-react'
+import { change, dates, parts, presets, type Design, type Part } from '@/lib/meridian/design'
+import { followClock } from '@/lib/meridian/clock'
 
-const finishes = [
-  { name: 'Lagoon', color: '#076662', glow: '#91dbce' },
-  { name: 'Midnight', color: '#243e76', glow: '#a0baef' },
-  { name: 'Bordeaux', color: '#85354b', glow: '#eebac1' },
-]
+const styles = presets.filter(({ name }) => ['Blue hour', 'Blackwater', 'Rosé'].includes(name))
+const options: Record<Part, string[]> = {
+  Case: ['Steel', 'Rose gold', 'Black'],
+  Dial: ['Midnight', 'Salmon', 'Obsidian'],
+  Hands: ['Dauphine', 'Sword', 'Pencil'],
+  Bezel: ['Fluted', 'Smooth', 'Black dive'],
+  Strap: ['Jubilee', 'Cognac', 'Rubber'],
+  Movement: ['NH35', 'NH36', 'NH38'],
+}
 
-function WatchFace() {
+function loadAsset(name: string) {
+  const img = new Image()
+  img.src = '/meridian/' + name + '.webp'
+  return img.decode().then(() => img)
+}
+async function loadStudio() {
+  const [paint, steel, bands] = await Promise.all([
+    import('@/lib/meridian/render'),
+    loadAsset('steel'),
+    loadAsset('bands'),
+  ])
+  return { paint, steel, bands }
+}
+type Studio = Awaited<ReturnType<typeof loadStudio>>
+
+function Preview({
+  studio,
+  design,
+  part,
+  running,
+  onError,
+}: {
+  studio: Studio
+  design: Design
+  part?: Part
+  running?: boolean
+  onError: () => void
+}) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const c = ref.current?.getContext('2d')
+    if (!c) return onError()
+    const { paint, steel, bands } = studio
+    try {
+      if (part) {
+        paint.render(c, design, steel, undefined, part, false, bands)
+        return
+      }
+      const base = document.createElement('canvas')
+      base.width = c.canvas.width
+      base.height = c.canvas.height
+      const ctx = base.getContext('2d')
+      if (!ctx) return onError()
+      let day = ''
+      const draw = (now: Date) => {
+        if (day !== now.toDateString()) {
+          paint.render(ctx, design, steel, undefined, undefined, false, bands, now, true)
+          day = now.toDateString()
+        }
+        paint.tickWatch(c, base, design, false, now)
+      }
+      if (running) return followClock('sweep', draw)
+      draw(new Date())
+    } catch {
+      onError()
+    }
+  }, [design, part, studio, running, onError])
   return (
-    <svg
-      viewBox="-210 -290 420 580"
-      role="img"
-      aria-label="Concept illustration of an automatic wristwatch"
-    >
-      <defs>
-        <linearGradient id="bvsteel" x1="0" y1="0" x2=".93" y2=".55">
-          <stop stopColor="#56585b" />
-          <stop offset=".16" stopColor="#fcfcff" />
-          <stop offset=".28" stopColor="#949898" />
-          <stop offset=".46" stopColor="#45474e" />
-          <stop offset=".55" stopColor="#b4b9bd" />
-          <stop offset=".75" stopColor="#fcffff" />
-          <stop offset=".83" stopColor="#828282" />
-          <stop offset="1" stopColor="#27292c" />
-        </linearGradient>
-        <linearGradient id="bvl" x2="0" y2="1">
-          <stop stopColor="#52565a" />
-          <stop offset=".09" stopColor="#fafcfd" />
-          <stop offset=".2" stopColor="#dee2e3" />
-          <stop offset=".76" stopColor="#9b9fa2" />
-          <stop offset=".95" stopColor="#717678" />
-          <stop offset="1" stopColor="#343437" />
-        </linearGradient>
-        <radialGradient id="bvdepth">
-          <stop stopColor="#fff" stopOpacity=".11" />
-          <stop offset=".77" stopColor="#fff" stopOpacity="0" />
-          <stop offset=".96" stopOpacity=".17" />
-          <stop offset="1" stopOpacity=".85" />
-        </radialGradient>
-        <pattern id="bvband" width="160" height="34" x="-80" y="0" patternUnits="userSpaceOnUse">
-          <rect width="160" height="34" fill="#21242a" />
-          <rect width="160" height="33" rx="5" fill="url(#bvl)" />
-          <rect
-            x="47"
-            y="0"
-            width="66"
-            height="34"
-            rx="5"
-            fill="url(#bvsteel)"
-            stroke="#444"
-            strokeWidth="1"
-          />
-          <rect x="52" y="1" width="56" height="32" rx="3" fill="url(#bvl)" />
-        </pattern>
-      </defs>
-      <rect x="-80" y="-290" width="160" height="580" fill="url(#bvband)" />
-      <path
-        d="M-80 -153H80L84 -198L99 -194Q102 -141 147 -99V99Q102 141 99 194L84 198L80 153H-80L-84 198L-99 194Q-102 141 -147 99V-99Q-102 -141 -99 -194L-84 -198Z"
-        fill="url(#bvsteel)"
-        stroke="#585d60"
-        strokeWidth="2"
-      />
-      <rect x="154" y="-20" width="27" height="40" rx="6" fill="url(#bvl)" stroke="#555" />
-      <g stroke="#31343b" strokeWidth="1.7">
-        <path d="M166 -19V19M170 -19V19M174 -19V19M178 -18V18" />
-      </g>
-      <circle r="167" fill="url(#bvsteel)" stroke="#707378" strokeWidth="2" />
-      <circle r="160" fill="url(#bvl)" stroke="#f4f4f4" />
-      <circle r="154" fill="url(#bvsteel)" stroke="#4b4d55" strokeWidth="2" />
-      <circle r="145" fill="var(--dial)" stroke="#e0e6e8" strokeWidth="2" />
-      <g>
-        {Array.from({ length: 180 }, (_, i) => {
-          const shade = Math.cos((i * Math.PI) / 45 + 1)
-          return (
-            <path
-              key={i}
-              d="M0 0L-2.6 -144H2.6Z"
-              transform={'rotate(' + i * 2 + ')'}
-              fill={shade > 0 ? 'white' : 'black'}
-              opacity={Math.round(Math.abs(shade) * 25 + (i % 3) * 3) / 100}
-            />
-          )
-        })}
-      </g>
-      <circle r="145" fill="url(#bvdepth)" />
-      <g>
-        {Array.from({ length: 60 }, (_, i) => (
-          <g key={i} transform={'rotate(' + i * 6 + ')'}>
-            {i % 5 === 0 ? (
-              <>
-                <rect x="-4" y="-138" width="8" height="24" rx="1" fill="url(#bvsteel)" />
-                <rect x="-2" y="-136" width="4" height="20" fill="white" />
-              </>
-            ) : (
-              <rect x="-.75" y="-138" width="1.5" height="6" fill="white" />
-            )}
-          </g>
-        ))}
-      </g>
-      <g textAnchor="middle" fill="#fff" fontFamily="Georgia,serif">
-        <text y="-53" fontSize="15" letterSpacing="3">
-          MERIDIAN
-        </text>
-        <text y="70" fontSize="9" letterSpacing="2">
-          AUTOMATIC
-        </text>
-      </g>
-      <g stroke="#242627" strokeWidth="1.3" fill="url(#bvsteel)">
-        <path d="M-5 12L-8 -75L0 -89L8 -75L5 12Z" transform="rotate(-57)" />
-        <path d="M-4 12L-5 -111L0 -127L5 -111L4 12Z" transform="rotate(54)" />
-      </g>
-      <path d="M0 -78V0L0 -110" stroke="#fff" strokeWidth="3" transform="rotate(54)" />
-      <path d="M0 -72V0" stroke="#fff" strokeWidth="5" transform="rotate(-57)" />
-      <path d="M0 -125V33" stroke="#ffae78" strokeWidth="1.8" transform="rotate(150)" />
-      <circle r="7" fill="url(#bvsteel)" stroke="#292b2a" />
-      <circle r="3" fill="#222" />
-    </svg>
+    <canvas
+      ref={ref}
+      width={part ? 144 : 720}
+      height={part ? 144 : 1256}
+      aria-hidden={part ? true : undefined}
+      role={part ? undefined : 'img'}
+      aria-label={part ? undefined : parts.map((p) => design[p] + ' ' + p).join(', ')}
+    />
   )
 }
 
+function description(d: Design, part: Part) {
+  if (part === 'Movement') return d.Movement + ' · ' + d.date
+  if (part === 'Dial') return d.Dial + ' · ' + d.finish
+  return d[part]
+}
+const first = { style: styles[0], design: styles[0].design }
 export default function WatchStudio() {
-  const [selected, setSelected] = useState(0)
-  const finish = finishes[selected]
+  const root = useRef<HTMLDivElement>(null)
+  const [studio, setStudio] = useState<Studio>()
+  const [failed, setFailed] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [paused, setPaused] = useState(true)
+  const [history, setHistory] = useState([first])
+  const [part, setPart] = useState<Part>('Strap')
+  const [compare, setCompare] = useState(false)
+  const [zoom, setZoom] = useState(false)
+  const [inspect, setInspect] = useState(false)
+  const [list, setList] = useState(false)
+  const { style, design } = history[history.length - 1]
+  const shown = compare ? style.design : design
+  const modified = parts.filter((p) => design[p] !== style.design[p])
+  const applied = design.Strap === 'Cognac' && design.Movement === 'NH36'
+  useEffect(() => {
+    const node = root.current!
+    let active = true
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setPaused(motion.matches)
+    sync()
+    motion.addEventListener('change', sync)
+    const load = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        load.disconnect()
+        loadStudio()
+          .then((s) => {
+            if (active) setStudio(s)
+          })
+          .catch(() => {
+            if (active) setFailed(true)
+          })
+      },
+      { rootMargin: '500px' },
+    )
+    const clock = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
+    load.observe(node)
+    clock.observe(node)
+    return () => {
+      active = false
+      motion.removeEventListener('change', sync)
+      load.disconnect()
+      clock.disconnect()
+    }
+  }, [])
+  const fail = useCallback(() => setFailed(true), [])
+  function update(next: Design, preset = style) {
+    setCompare(false)
+    setInspect(false)
+    setList(false)
+    setHistory((previous) => [...previous.slice(-29), { style: preset, design: next }])
+  }
+  function edit(value: string) {
+    const patch =
+      part === 'Dial'
+        ? { Dial: value, finish: value === 'Midnight' ? 'Waffle' : 'Sunburst' }
+        : { [part]: value }
+    update(change(design, patch))
+    if (part === 'Strap') setZoom(false)
+  }
   return (
-    <div className="studio" style={{ '--dial': finish.color, '--glow': finish.glow } as CSSProperties}>
-      <WatchFace />
-      <div className="swatches" role="group" aria-label="Watch dial colour">
-        {finishes.map((option, i) => (
+    <div className="studio" ref={root}>
+      <div className="bench">
+        <div className="bench-heading">
+          <span>Meridian</span>
+          {studio && !failed && (
+            <div>
+              <button
+                aria-label={paused ? 'Start watch' : 'Pause watch'}
+                onClick={() => setPaused(!paused)}
+              >
+                {paused ? <Play size={16} /> : <Pause size={16} />}
+              </button>
+              <button
+                aria-label={zoom ? 'Show whole watch' : 'Inspect watch face'}
+                aria-pressed={zoom}
+                onClick={() => {
+                  setInspect(false)
+                  setZoom(!zoom)
+                }}
+              >
+                {zoom ? <ZoomOut size={19} /> : <ZoomIn size={19} />}
+              </button>
+            </div>
+          )}
+        </div>
+        <div
+          onAnimationEnd={() => setInspect(false)}
+          className={'timepiece' + (zoom ? ' zoom' : inspect ? ' inspect' : '')}
+        >
+          {studio && !failed ? (
+            <Preview studio={studio} design={shown} running={visible && !paused} onError={fail} />
+          ) : (
+            <img
+              loading="lazy"
+              width="600"
+              height="1047"
+              src="/meridian/blue-hour.webp"
+              alt="Blue hour watch with a midnight waffle dial and Jubilee bracelet"
+            />
+          )}
+        </div>
+        {studio && !failed && (
+          <div className="bench-actions">
+            <button
+              disabled={!modified.length}
+              aria-pressed={compare}
+              onClick={() => {
+                setInspect(false)
+                setCompare(!compare)
+              }}
+            >
+              <Columns size={16} />
+              {compare ? 'Show my build' : 'Compare original'}
+            </button>
+            <button
+              disabled={history.length < 2}
+              onClick={() => {
+                setCompare(false)
+                setInspect(false)
+                setHistory(history.slice(0, -1))
+              }}
+            >
+              <Undo2 size={16} /> Undo
+            </button>
+          </div>
+        )}
+      </div>
+      {/* Reserve the controls’ actual height so lazy loading never shifts #experience. */}
+      <div className="studio-editor">
+        <div className="workbench" style={{ visibility: studio && !failed ? 'visible' : 'hidden' }}>
+          <div className="preset-row" role="group" aria-label="Starting design">
+            {styles.map((s) => (
+              <button
+                key={s.name}
+                aria-pressed={style === s}
+                onClick={() => {
+                  if (s.design !== design) update(s.design, s)
+                  setZoom(false)
+                  setCompare(false)
+                }}
+              >
+                {s.name}
+              </button>
+            ))}
+          </div>
           <button
-            key={option.name}
-            aria-label={option.name}
-            aria-pressed={selected === i}
-            onClick={() => setSelected(i)}
+            className="sample"
+            disabled={applied}
+            onClick={() => {
+              update(change(design, { Strap: 'Cognac', Movement: 'NH36' }))
+              setPart('Movement')
+              setInspect(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+              setZoom(false)
+            }}
           >
-            <span style={{ background: option.color }}>{i === selected && <Check size={16} />}</span>
+            <span>
+              <small>{applied ? 'Sample applied · Cognac + NH36' : 'Try a sample request'}</small>
+              “Keep the dial. Give me a leather strap and show the weekday.”
+            </span>
+            {applied ? <Check size={19} /> : <ArrowRight size={20} />}
+          </button>
+          <div className="parts" role="group" aria-label="Choose a component">
+            {parts.map((p) => (
+              <button
+                key={p}
+                aria-pressed={part === p}
+                className={modified.includes(p) ? 'changed' : undefined}
+                onClick={() => {
+                  setPart(p)
+                  setList(false)
+                  setCompare(false)
+                  if (p === 'Strap') setZoom(false)
+                }}
+              >
+                {studio && !failed ? (
+                  <Preview part={p} studio={studio} design={design} onError={fail} />
+                ) : (
+                  <canvas width={144} height={144} aria-hidden="true" />
+                )}
+                {p}
+              </button>
+            ))}
+          </div>
+          <div className="option-label">
+            <strong>{part}</strong>
+            <span aria-live="polite">
+              {compare ? 'Viewing original' : description(design, part)}
+            </span>
+          </div>
+          <div className="part-options" role="group" aria-label={part + ' options'}>
+            {options[part].map((value) => (
+              <button
+                key={value}
+                aria-pressed={design[part] === value}
+                onClick={() => {
+                  if (design[part] !== value) edit(value)
+                  else setCompare(false)
+                }}
+              >
+                {value}
+                {part === 'Movement' && <small>{dates[value]}</small>}
+              </button>
+            ))}
+          </div>
+          <button
+            className="parts-toggle"
+            aria-expanded={list}
+            aria-controls="parts-list"
+            onClick={() => setList(!list)}
+          >
+            {list ? 'Hide my parts' : 'View my parts'}{' '}
+            <span>{modified.length ? modified.length + ' changed' : '6 components'}</span>
+          </button>
+        </div>
+        {(!studio || failed) && (
+          <div className="workbench placeholder">
+            <h3>Blue hour</h3>
+            <p>
+              Midnight waffle dial, fluted bezel, Dauphine hands and a Jubilee bracelet on a steel
+              case. An NH35 movement drives the date.
+            </p>
+            {failed && (
+              <p role="status">
+                Interactive preview unavailable. Explore the full studio on GitHub below.
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+      <div id="parts-list" hidden={!list || failed}>
+        {parts.map((p) => (
+          <button
+            key={p}
+            onClick={() => {
+              setPart(p)
+              setList(false)
+              setCompare(false)
+              setZoom(false)
+              root.current
+                ?.querySelectorAll<HTMLButtonElement>('.parts button')
+                [parts.indexOf(p)]?.focus()
+            }}
+          >
+            {p}
+            <strong>{description(design, p)}</strong>
           </button>
         ))}
-        <span aria-live="polite">{finish.name}</span>
+        <p>Visual preview only. Check dimensions and fit with the supplier.</p>
       </div>
     </div>
   )
