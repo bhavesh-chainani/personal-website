@@ -1,46 +1,35 @@
-import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import '@fontsource-variable/dm-sans'
 import './globals.css'
-import ThemeProvider from '@/components/ThemeProvider'
+import { profile } from '@/lib/content'
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700'],
-  variable: '--font-poppins',
-})
+const title = `${profile.name} | ${profile.focus}`
+const { description } = profile
+const images = [{ url: '/share.png', alt: title, width: 1200, height: 630 }]
 
 export const metadata: Metadata = {
-  title: 'Bhavesh Chainani | AI Solutions Architect',
-  description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients across consulting, healthcare, and financial services. Open to Solutions Architect, Solutions Engineer, Forward Deployed Engineer, and GTM Engineer roles.',
-  keywords: 'Solutions Architect, Solutions Engineer, Forward Deployed Engineer, GTM Engineer, Pre-Sales Engineer, Enterprise AI, Technical Discovery, Azure, AWS, GenAI, RAG',
-  authors: [{ name: 'Bhavesh Chainani' }],
-  openGraph: {
-    title: 'Bhavesh Chainani | AI Solutions Architect',
-    description: 'Customer-facing AI professional with 5+ years leading technical discovery, solution architecture, and delivery for enterprise clients.',
-    url: 'https://bhaveshc.com',
-    siteName: 'Bhavesh Chainani Portfolio',
-    type: 'website',
-  },
+  metadataBase: new URL('https://bhaveshc.com'),
+  title,
+  description,
+  authors: [{ name: profile.name }],
+  openGraph: { title, description, type: 'website', url: '/', siteName: profile.name, images },
+  twitter: { card: 'summary_large_image', title, description, images },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#080810', colorScheme: 'dark' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <link rel="icon" href="/assets/bhav-logo.png" type="image/png" />
-        <script dangerouslySetInnerHTML={{
-          __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})()`,
-        }} />
+        <noscript>
+          <style>{`
+            .art-controls,.menu-toggle,.controls,.email button,.brief button,.explanation fieldset {display:none!important}
+            @media (max-width:700px) { .sculpture { display:none } .hero-copy { padding-bottom:80px } }
+          `}</style>
+        </noscript>
       </head>
-      <body className={`${poppins.variable} font-sans antialiased`}>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

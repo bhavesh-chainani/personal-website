@@ -1,0 +1,159 @@
+<div id="bc-portfolio" aria-label="Bhavesh Chainani portfolio concept">
+  <style>
+    #bc-portfolio {
+      --bc-bg:light-dark(#f4f1ea,#17191e);
+      --bc-ink:light-dark(#181b20,#f3f0e9);
+      --bc-sub:light-dark(#4d5157,#bdbfc5);
+      --bc-rule:light-dark(#c9c6bf,#404349);
+      --bc-panel:light-dark(#fffefa,#22262c);
+      --bc-hi:light-dark(#a6380b,#ff9665);
+      --bc-orange:light-dark(#ff652a,#ff8045);
+      --bc-tint:light-dark(#fff1e7,#372a25);
+      --bc-grid:light-dark(#2820110a,#fbf1e60a);
+      container-type:inline-size; background:var(--bc-bg);color:var(--bc-ink);
+      font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+      text-align:left;overflow-wrap:anywhere;
+    }
+    #bc-portfolio * {box-sizing:border-box}
+    #bc-portfolio :is(h1,h2,h3,p){margin:0;color:inherit}
+    #bc-portfolio .bc-mono {font:500 11px/1.45 "SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.07em}
+    #bc-portfolio .bc-nav,#bc-portfolio .bc-row {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+    #bc-portfolio .bc-nav {padding:19px 4%;border-bottom:1px solid var(--bc-rule);font-size:16px;font-weight:600;letter-spacing:-.03em}
+    #bc-portfolio .bc-brand {display:flex;gap:10px;align-items:center}
+    #bc-portfolio .bc-brand:before {content:"";height:12px;width:12px;background:var(--bc-orange);transform:rotate(45deg)}
+    #bc-portfolio a {color:inherit;text-underline-offset:4px;text-decoration-color:var(--bc-hi);font-size:14px;font-weight:500}
+    #bc-portfolio .bc-hero {display:grid;grid-template-columns:44fr 56fr;gap:4%;align-items:center;padding:5% 4%}
+    #bc-portfolio .bc-role {color:var(--bc-hi)}
+    #bc-portfolio h1 {font:600 clamp(39px,5.7cqw,66px)/1.01 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.061em;margin:19px 0;text-wrap:balance}
+    #bc-portfolio h1 em {font:italic 1.03em/1 Georgia,serif;color:var(--bc-hi);letter-spacing:-.055em}
+    #bc-portfolio .bc-bio {color:var(--bc-sub);max-width:42ch;font-size:clamp(15px,1.8cqw,18px);line-height:1.5}
+    #bc-portfolio .bc-cta {display:flex;gap:17px;flex-wrap:wrap;align-items:center;margin-top:24px}
+    #bc-portfolio .bc-cta a:first-child {background:var(--bc-ink);color:var(--bc-bg);padding:12px 16px;text-decoration:none}
+    #bc-portfolio .bc-replay {min-width:0;background-color:var(--bc-panel);border:1px solid var(--bc-rule);box-shadow:5px 5px 0 var(--bc-rule)}
+    #bc-portfolio .bc-top {border-bottom:1px solid var(--bc-rule);padding:13px 5%}
+    #bc-portfolio .bc-top strong {font-size:15px;letter-spacing:-.02em}
+    #bc-portfolio .bc-top span {color:var(--bc-sub)}
+    #bc-portfolio .bc-grid {background-image:linear-gradient(var(--bc-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bc-grid) 1px,transparent 1px);background-size:16px 16px;padding:17px 5% 14px}
+    #bc-portfolio .bc-wave {height:34px;display:flex;gap:2px;align-items:center;margin-bottom:15px}
+    #bc-portfolio .bc-wave i {flex:1;min-width:0;background:var(--bc-rule);border-radius:2px}
+    #bc-portfolio .bc-wave i.bc-lit {background:var(--bc-hi)}
+    #bc-portfolio .bc-quote {font:normal 22px/1.17 Georgia,serif;min-height:2.4em;letter-spacing:-.025em}
+    #bc-portfolio .bc-info {padding:0 5% 15px}
+    #bc-portfolio .bc-note {background:var(--bc-tint);border-left:3px solid var(--bc-orange);padding:12px 13px;min-height:100px}
+    #bc-portfolio .bc-note b {color:var(--bc-hi);display:block;margin-bottom:6px}
+    #bc-portfolio .bc-reason {margin-top:12px;color:var(--bc-sub);font-size:13px;min-height:3em}
+    #bc-portfolio .bc-bottom {padding:10px 5%;border-top:1px solid var(--bc-rule)}
+    #bc-portfolio button {font-family:inherit;font-size:14px;line-height:1.35;font-weight:600;border:1px solid var(--bc-rule);background:var(--bc-panel);color:var(--bc-ink);padding:10px 13px;min-height:44px;min-width:44px;border-radius:2px}
+    #bc-portfolio button:last-child {background:var(--bc-orange);color:#18191b;border-color:transparent}
+    #bc-portfolio button:disabled {opacity:.42}
+    #bc-portfolio button:enabled:hover {box-shadow:inset 0 -3px 0 #18191b55}
+    #bc-portfolio .bc-strip {border-top:1px solid var(--bc-rule);padding:21px 4%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:baseline}
+    #bc-portfolio .bc-strip span {font-size:14px;font-weight:500;letter-spacing:-.015em}
+    @container (max-width:700px) {
+      #bc-portfolio .bc-hero {grid-template-columns:1fr;gap:28px;padding:30px 5%}
+      #bc-portfolio h1 {font-size:clamp(37px,8.4cqw,52px);max-width:15ch}
+      #bc-portfolio .bc-bio {max-width:55ch}
+      #bc-portfolio .bc-strip {display:grid;gap:9px}
+      #bc-portfolio .bc-nav {padding:16px 5%}
+    }
+    @container (max-width:430px) {
+      #bc-portfolio .bc-nav .bc-mono {display:none}
+      #bc-portfolio .bc-wave {gap:1px}
+      #bc-portfolio .bc-top {gap:3px}
+      #bc-portfolio .bc-quote {font-size:20px}
+      #bc-portfolio .bc-bottom {gap:6px}
+      #bc-portfolio .bc-bottom button {padding:9px}
+    }
+  </style>
+  <div class="bc-nav">
+    <div class="bc-brand">Bhavesh Chainani</div>
+    <div class="bc-mono">Singapore &nbsp; / &nbsp; AI engineering</div>
+  </div>
+  <div class="bc-hero">
+    <div>
+      <div class="bc-role bc-mono">AI Forward Deployed Engineer</div>
+      <h1>I build AI with <em>the teams who use it.</em></h1>
+      <p class="bc-bio">At PwC’s AI Hub in Singapore, I work with enterprise clients to decide what to build, design the system and stay hands-on through rollout.</p>
+      <div class="bc-cta">
+        <a href="mailto:hello@bhaveshc.com">Email me ↗</a>
+        <a href="https://github.com/bhavesh-chainani/realtime-conversation-intelligence#how-it-works" target="_blank" rel="noopener noreferrer">Explore the code ↗</a>
+      </div>
+    </div>
+    <section class="bc-replay" aria-label="Independent call assistant project">
+      <div class="bc-row bc-top"><strong>Call assistant</strong><span class="bc-mono">Side project · Synthetic replay</span></div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="bc-grid">
+          <div class="bc-wave" aria-hidden="true"></div>
+          <p class="bc-quote">“I’m Sam Lee. I called last week.”</p>
+        </div>
+        <div class="bc-info">
+          <div class="bc-note">
+            <b class="bc-mono">Possible match</b>
+            <p>Ask for the email or phone number on file before discussing a case.</p>
+          </div>
+          <p class="bc-reason">Two records share this name. The assistant keeps both case histories hidden.</p>
+        </div>
+      </div>
+      <div class="bc-row bc-bottom">
+        <button type="button" class="cursor-interaction" aria-label="Previous turn" disabled>←</button>
+        <span class="bc-mono">01 / 03</span>
+        <button type="button" class="cursor-interaction">Add email →</button>
+      </div>
+    </section>
+  </div>
+  <div class="bc-strip">
+    <div class="bc-role bc-mono">Enterprise work</div>
+    <span>PwC · AI Hub</span>
+    <span>Johnson &amp; Johnson · Recommendations</span>
+    <span>BNP Paribas · Fraud analytics</span>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('bc-portfolio');
+  const el=selector=>root.querySelector(selector);
+  const [back,next]=root.querySelectorAll('button');
+  const turns=[
+    ['“I’m Sam Lee. I called last week.”','Possible match','Ask for the email or phone number on file before discussing a case.','Two records share this name. The assistant keeps both case histories hidden.','Add email →'],
+    ['“I used sam@example.com.”','Record matched','Check whether the promised callback happened. Confirm identity before sharing details.','Case note 042 · Staff planned to call Sam back on Tuesday.','Next turn →'],
+    ['“Nobody called me back.”','Draft for staff review','Sam reports a missed callback. Confirm a new time and assign a follow-up.','The operator can edit the draft before saving. This replay writes nothing.','Replay ↻']
+  ];
+  let turn=0;
+  const bars=Array.from({length:68},(_,i)=>{
+    const bar=document.createElement('i');
+    bar.style.height=(8+Math.abs(Math.sin(i*3.8)*Math.cos(i*.151))*(i%5===0?64:88))+'%';
+    el('.bc-wave').appendChild(bar);
+    return bar;
+  });
+  function show(index){
+    turn=[0,1,2].includes(index)?index:0;
+    const [quote,label,action,source,button]=turns[turn];
+    el('.bc-quote').textContent=quote;
+    el('.bc-note b').textContent=label;
+    el('.bc-note p').textContent=action;
+    el('.bc-reason').textContent=source;
+    el('.bc-bottom span').textContent='0'+(turn+1)+' / 03';
+    bars.forEach((bar,i)=>bar.classList.toggle('bc-lit',i<Math.round((turn+1)*bars.length/3)));
+    back.disabled=turn===0;
+    next.textContent=button;
+  }
+  function step(delta){
+    show((turn+delta)%3);
+    window.openai?.setWidgetState?.({modelContent:null,privateContent:{turn}})?.catch(()=>{});
+  }
+  back.addEventListener('click',()=>step(-1));
+  next.addEventListener('click',()=>step(1));
+  show(window.openai?.widgetState?.privateContent?.turn);
+  window.addEventListener('openai:set_globals',event=>{
+    const saved=event.detail?.globals?.widgetState;
+    if(saved)show(saved.privateContent?.turn);
+  });
+  if(globalThis.Tweak){
+    const options={grid:true};
+    const tweak=new Tweak({container:el('.bc-replay'),onChange:()=>{
+      el('.bc-grid').style.backgroundImage=options.grid?'':'none';
+    }});
+    tweak.addToggle(options,'grid',{label:'Drawing grid'});
+  }
+})();
+</script>

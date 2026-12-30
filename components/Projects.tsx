@@ -1,132 +1,146 @@
-'use client'
+import { ArrowUpRight, Plus } from 'lucide-react'
+import CallReplay from './CallReplay'
+import PilotBrief from './PilotBrief'
+import WatchStudio from './WatchStudio'
+import { profile } from '@/lib/content'
 
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
-import Image from 'next/image'
-import { ExternalLink, Github } from 'lucide-react'
+const voice = {
+  name: 'Voice Intelligence Assistant',
+  slug: 'realtime-conversation-intelligence',
+  stack: ['FastAPI', 'Next.js', 'AssemblyAI', 'Nemotron', 'PostgreSQL'],
+  decisions: [
+    [
+      'Align speech with speaker changes',
+      'I built a WebSocket relay that sends the same audio to AssemblyAI and Nemotron. Aligning word timestamps with speaker changes separates the agent’s questions from the caller’s answers.',
+      'Audio relay',
+      'backend/stt_relay.py',
+    ],
+    [
+      'Handle a changing match',
+      'I run contact extraction and suggestion generation in parallel. If a corrected email points to another record, the backend regenerates the suggestion using that caller’s history and the service guide.',
+      'Suggestion logic',
+      'backend/orchestrator.py',
+    ],
+    [
+      'Deploy the voice backend',
+      'I automated deployment to an AWS GPU instance. The script waits for the speaker model to load before reporting success. An idle timer shuts the instance down between demos.',
+      'Deployment script',
+      'scripts/gpu.sh',
+    ],
+  ],
+}
 
-const Projects = () => {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
+const watch = {
+  name: 'Meridian Watch Assembler',
+  slug: 'watch-assembler',
+  stack: ['TypeScript', 'Canvas', 'Next.js', 'OpenAI'],
+  decisions: [
+    [
+      'Keep each part editable',
+      'I map requests to changes in a structured design. The full studio generates dial artwork separately so a strap change leaves the artwork intact. This preview uses a preset request.',
+      'Prompt handling',
+      'lib/prompt.ts',
+    ],
+    [
+      'Link movement and calendar',
+      'I made the movement the source of truth for the calendar. In the full studio, asking for a weekday selects the NH36. Switching to an NH38 removes the calendar window.',
+      'Movement rules',
+      'lib/design.ts',
+    ],
+    [
+      'Align supplier photos',
+      'I estimate the dial rim and hand shaft from a supplier photo, correct for tilt and flag uncertain fits for review. Users can pin the listing to a parts list and check physical dimensions before buying.',
+      'Dial fitting',
+      'lib/dial-fit.ts',
+    ],
+  ],
+}
 
-  const projects = [
-    {
-      image: "/assets/realtime-conversation.png",
-      title: "Real-Time Conversation Intelligence",
-      description: "A live call assistant that transcribes conversations as they happen, identifies who is speaking, recognizes the caller from their phone number or email, and surfaces AI suggestions grounded in that caller's prior cases — FastAPI backend, Next.js frontend, AssemblyAI streaming speech-to-text, GPU speaker diarization with NVIDIA Nemotron 3, and a two-agent pipeline over a Postgres customer database.",
-      githubUrl: "https://github.com/bhavesh-chainani/realtime-conversation-intelligence",
-      technologies: ["FastAPI", "Next.js", "AssemblyAI", "Nemotron Diarization", "PostgreSQL"]
-    },
-    {
-      image: "/assets/data-streaming-architecture.png",
-      title: "Real-Time Data Pipeline",
-      description: "An end-to-end streaming architecture I designed and containerized from scratch: Airflow orchestrates ingestion from the randomuser.me API, Kafka handles the event backbone, Spark processes streams in real time, and Cassandra persists the results — all deployed via Docker for reproducible, one-command setup.",
-      githubUrl: "https://github.com/bhavesh-chainani/realtime-data-streaming",
-      technologies: ["Apache Airflow", "Kafka", "Spark", "Cassandra", "Docker"]
-    },
-    {
-      image: "/assets/topic-modelling.png",
-      title: "Topic Modelling",
-      description: "A multilingual NLP pipeline that preprocesses English, Russian, and Italian text and applies Latent Dirichlet Allocation (LDA) to surface hidden topics — built to compare how theme extraction holds up across languages with very different structures.",
-      githubUrl: "https://github.com/bhavesh-chainani/topic_modelling",
-      technologies: ["Python", "LDA", "NLP", "Scikit-Learn"]
-    },
-    {
-      image: "/assets/langchain_photo.png",
-      title: "LangChain Analysis",
-      description: "A hands-on exploration of LangChain for orchestrating LLM workflows — text generation, summarization, and conversational retrieval — using a restaurant-menu assistant to demonstrate prompt chaining and structured, cuisine-aware responses.",
-      githubUrl: "https://github.com/bhavesh-chainani/langchain_analysis",
-      technologies: ["LangChain", "Python", "NLP", "AI/ML"]
-    }
-  ]
-
+function BuildNotes({ project }: { project: typeof voice }) {
   return (
-    <section id="projects" className="section-padding">
-      <div className="container-max">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <p className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-4">
-            Outside of Client Work
-          </p>
-
-          <h2 className="text-3xl lg:text-4xl font-semibold text-gray-900 dark:text-white mb-4 relative inline-block">
-            Engineering Projects
-            <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-20 h-1 gradient-bg rounded-full"></div>
-          </h2>
-          <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mt-8 description-text" style={{ fontWeight: 450 }}>
-            Independent builds where I explore and upskill in emerging AI and data engineering practices — from streaming pipelines to LLM orchestration.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: 0.2 * index }}
-              className="group glass-card glow-hover rounded-2xl overflow-hidden card-hover hover:ring-2 hover:ring-primary-400/40 dark:hover:ring-secondary-400/40 flex flex-col h-full"
-            >
-              {/* Project Image */}
-              <div className="relative h-56 sm:h-60 overflow-hidden bg-gray-100 dark:bg-gray-800">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/0 to-transparent"></div>
-              </div>
-
-              {/* Project Content */}
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
-                  {project.title}
-                </h3>
-                
-                <p className="text-gray-500 dark:text-gray-400 leading-7 mb-6 text-left flex-grow description-text" style={{ fontWeight: 450 }}>
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-3 py-1 bg-gradient-to-r from-primary-100 to-secondary-100 dark:from-primary-900/40 dark:to-secondary-900/40 text-primary-700 dark:text-primary-300 text-sm rounded-full font-semibold"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Action Button */}
-                <div className="flex justify-center mt-auto">
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-2 gradient-bg text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>View Project</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
+    <div className="build-notes">
+      <details>
+        <summary>
+          How I built it <Plus aria-hidden="true" size={21} />
+        </summary>
+        <div className="decisions">
+          {project.decisions.map(([title, body, label, file]) => (
+            <div key={title}>
+              <h4>{title}</h4>
+              <p>{body}</p>
+              <a
+                className="quiet-link"
+                href={profile.github + '/' + project.slug + '/blob/main/' + file}
+              >
+                {label} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
           ))}
         </div>
+
+        <ul className="stack">
+          {project.stack.map((tool) => (
+            <li key={tool}>{tool}</li>
+          ))}
+        </ul>
+      </details>
+      <a
+        className="quiet-link"
+        href={profile.github + '/' + project.slug}
+        aria-label={project.name + ' on GitHub'}
+      >
+        View on GitHub <ArrowUpRight size={17} />
+      </a>
+    </div>
+  )
+}
+
+export default function Projects() {
+  return (
+    <section className="work chapter" id="work" aria-label="Independent projects">
+      <div className="wrap">
+        <nav className="project-index" aria-label="Interactive projects">
+          <a href="#call-assistant">
+            01 <span>Call assistant</span>
+          </a>
+          <a href="#meridian">
+            02 <span>Watch assembler</span>
+          </a>
+        </nav>
+        <article className="project">
+          <div className="project-copy" data-enter>
+            <p className="eyebrow">01 / Real-time guidance</p>
+            <h2>{voice.name}</h2>
+            <h3>What would you ask Sarah next?</h3>
+            <p>
+              I built a real-time AI assistant that uses a caller’s case history to suggest what to
+              ask next. It drafts the follow-up for staff to review.
+            </p>
+            <p>
+              The challenge was keeping up with the conversation. I stream guidance after each turn
+              and replace stale suggestions when new details change the case match.
+            </p>
+          </div>
+          <CallReplay />
+        </article>
+        <BuildNotes project={voice} />
+        <PilotBrief />
+        <article id="meridian" className="watch-project">
+          <div className="project-copy" data-enter>
+            <div>
+              <p className="eyebrow">02 / Interactive design</p>
+              <h2>{watch.name}</h2>
+            </div>
+            <p>
+              I built a watch assembler that turns a plain-language request into edits to six
+              components. AI interprets the request. My rules enforce calendar compatibility, and a
+              Canvas renderer draws the watch in real time.
+            </p>
+          </div>
+          <WatchStudio />
+          <BuildNotes project={watch} />
+        </article>
       </div>
     </section>
   )
 }
-
-export default Projects

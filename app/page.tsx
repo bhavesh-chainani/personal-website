@@ -1,37 +1,28 @@
-'use client'
-
-import { useEffect } from 'react'
 import Header from '@/components/Header'
 import Hero from '@/components/Hero'
-import About from '@/components/About'
-import Experience from '@/components/Experience'
-import Proficiencies from '@/components/Proficiencies'
 import Projects from '@/components/Projects'
+import Experience from '@/components/Experience'
+import About from '@/components/About'
 import Contact from '@/components/Contact'
 import Footer from '@/components/Footer'
-import ScrollToTop from '@/components/ScrollToTop'
+import Interactions from '@/components/Interactions'
 
 export default function Home() {
-  useEffect(() => {
-    // Initialize EmailJS
-    if (typeof window !== 'undefined') {
-      import('@emailjs/browser').then((emailjs) => {
-        emailjs.default.init("W8KK0-Rh9tWIw9Fik")
-      })
-    }
-  }, [])
-
   return (
-    <main className="min-h-screen">
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Header />
-      <Hero />
-      <About />
-      <Experience />
-      <Proficiencies />
-      <Projects />
-      <Contact />
+      <main id="main">
+        <Hero />
+        <Projects />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-      <ScrollToTop />
-    </main>
+      <Interactions />
+    </>
   )
 }
