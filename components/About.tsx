@@ -14,9 +14,9 @@ export default function About() {
         </h2>
       </div>
       <p className="intro">
-        I’m Bhavesh, an AI engineer based in Singapore. I’m equally comfortable leading a customer
-        workshop, explaining an architecture decision to business leaders and debugging a real-time
-        system in production.
+        I’m Bhavesh, a Singapore-based Forward Deployed Engineer specialising in AI. I’m equally
+        comfortable leading customer workshops, explaining architecture decisions to business
+        leaders and debugging real-time systems in production.
       </p>
       <ul className="schools" aria-label="Education">
         {education.map((item) => (
