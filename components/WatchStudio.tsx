@@ -220,7 +220,7 @@ export default function WatchStudio() {
           </div>
         )}
       </div>
-      {/* Reserve the controls’ actual height so lazy loading never shifts #experience. */}
+      {/* Reserve the controls’ height while the renderer loads. */}
       <div className="studio-editor">
         <div className="workbench" style={{ visibility: studio && !failed ? 'visible' : 'hidden' }}>
           <div className="preset-row" role="group" aria-label="Starting design">

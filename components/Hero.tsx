@@ -33,7 +33,7 @@ export default function Hero() {
           <span>
             <MapPin size={16} /> {profile.location}
           </span>
-          <a href="#work">
+          <a href="#about">
             <ArrowDown size={16} /> Scroll to explore
           </a>
         </div>

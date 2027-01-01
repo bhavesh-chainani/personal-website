@@ -23,14 +23,11 @@ export default function PilotBrief() {
     }
     window.addEventListener('beforeprint', beforePrint)
     window.addEventListener('afterprint', afterPrint)
-    const link = document.querySelector('a[href="#pilot-brief"]')
     check()
-    link?.addEventListener('click', open)
     window.addEventListener('hashchange', check)
     return () => {
       window.removeEventListener('beforeprint', beforePrint)
       window.removeEventListener('afterprint', afterPrint)
-      link?.removeEventListener('click', open)
       window.removeEventListener('hashchange', check)
     }
   }, [])

@@ -34,11 +34,11 @@ The following order is a recommendation based on the work Bhavesh wants to do. U
 > **From first call to production.**  
 > I lead discovery with enterprise customers, design the architecture and work with their teams to build and deploy AI systems on Azure and AWS.
 
-“Try the call demo” leads directly to `#call-assistant`. “Assemble a watch” leads to `#meridian`. The header’s “Pilot brief” opens `#pilot-brief`. Keep the project name visible at the mobile demo landing point. Keep contact in the mobile menu even on screens too narrow for the contact button.
+“Try the call demo” leads directly to `#call-assistant`. “Assemble a watch” leads to `#meridian`. “Scroll to explore” leads to `#about`. The header follows the page order with About, Experience and Projects. The pilot brief remains at `#pilot-brief` within the call project. Keep the project name visible at the mobile demo landing point. Keep contact in the mobile menu even on screens too narrow for the contact button.
 
 ## 4 · Two projects, two things visitors can do
 
-Keep the Afterglow artwork and the hero’s primary call demo link. Change the secondary action to **Assemble a watch**. Give Projects a two-item jump menu so both examples are easy to reach on a phone. Keep the printable pilot accessible in the header and as an expandable section at the end of the call story. A reader scrolling past the call should see the watch immediately.
+Keep the Afterglow artwork and the hero’s primary call demo link. Change the secondary action to **Assemble a watch**. Give Projects a two-item jump menu so both examples are easy to reach on a phone. Keep the printable pilot accessible as an expandable section at the end of the call story. A reader scrolling past the call should see the watch immediately.
 
 Lead each section with one first-person sentence about what Bhavesh built, then let visitors try it. Put **How I built it** and **View source** together below each interaction. Keep employers out of the stories.
 
@@ -103,7 +103,7 @@ Open at the interesting part of a fictional return call. Keep the caller’s sen
 
 ## 8 · Professional experience
 
-After the two independent demos, show PwC AI Hub, Johnson & Johnson and BNP Paribas in reverse chronological order. Keep both PwC positions together to show the promotion. Give each employer a single account of responsibility and technical scope. The About section can then focus on how Bhavesh works and his education.
+Introduce Bhavesh with a portrait, a short account of how he works with customers and engineers, and his education. Then, before the two independent demos, show PwC AI Hub, Johnson & Johnson and BNP Paribas in reverse chronological order. Keep both PwC positions together to show the promotion. Give each employer a single account of responsibility and technical scope.
 
 ## 9 · Reader tests
 

@@ -5,10 +5,9 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { profile } from '@/lib/content'
 
 const links = [
-  ['Projects', '#work'],
-  ['Experience', '#experience'],
-  ['Pilot brief', '#pilot-brief'],
   ['About', '#about'],
+  ['Experience', '#experience'],
+  ['Projects', '#work'],
   ['LinkedIn', profile.linkedin],
   ['Contact', '#contact'],
 ]
